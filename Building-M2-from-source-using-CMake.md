@@ -41,24 +41,24 @@ bundled source.
 These are CMake cache settings; existing build directories retain their previously
 selected providers until the settings are changed.
 
-The release tarballs for memtailor 1.4, mathic 1.5 and mathicgb 1.4 do not contain
-all the required installed ABI metadata. Until releases include
-[memtailor#23](https://github.com/Macaulay2/memtailor/pull/23),
-[mathic#29](https://github.com/Macaulay2/mathic/pull/29) and
-[mathicgb#84](https://github.com/Macaulay2/mathicgb/pull/84), use post-release
-source builds or packages with those changes backported. The current version
-floors match the snapshots tested by [#4758's external-library
-CI](https://github.com/Macaulay2/M2/pull/4758); meeting those version numbers
-alone is insufficient. The floors will be updated to the first releases
-containing the metadata once those versions are available.
+Use memtailor 1.5, mathic 1.6 and mathicgb 1.5 or newer. These are the first
+releases containing the installed ABI metadata required by the CMake build.
+The external-library CI in [#4758](https://github.com/Macaulay2/M2/pull/4758)
+uses released versions memtailor 1.5, mathic 1.7 and mathicgb 1.6.
 
-CMake config packages are preferred (`memtailor::memtailor`, `mathic::mathic`,
-`mathicgb::mathicgb`), with pkg-config as a fallback. Metadata must describe the
-installed library's debug ABI, transitive dependencies and, for mathicgb, TBB
-support. Header/library-only installations are insufficient. Configuration
-compiles and links probes and reports `MEMT_DEBUG`, `MATHIC_DEBUG` and
-`MATHICGB_DEBUG`, the chosen providers, and reasons for fallbacks. Mathicgb's
-`MATHICGB_NO_TBB` must agree with M2's `WITH_TBB` setting.
+Discovery uses `find_package(Memtailor)`, `find_package(Mathic)` and
+`find_package(Mathicgb)` in `cmake/check-libraries.cmake`, alongside the other
+libraries. The Find modules prefer CMake config packages
+(`memtailor::memtailor`, `mathic::mathic`, `mathicgb::mathicgb`) and fall back
+to pkg-config. `Macaulay2/e/CMakeLists.txt` creates the selected targets and
+retains the bundled source-directory symlinks.
+
+Metadata must describe the installed library's debug ABI, transitive
+dependencies and, for mathicgb, TBB support. Header/library-only installations
+are insufficient. Configuration compiles and links probes and reports
+`MEMT_DEBUG`, `MATHIC_DEBUG` and `MATHICGB_DEBUG`, the chosen providers, and
+reasons for fallbacks. Mathicgb's `MATHICGB_NO_TBB` must agree with M2's
+`WITH_TBB` setting.
 
 System mathic requires system memtailor; system mathicgb requires both system
 mathic and memtailor. This prevents mixing an installed library with a second
