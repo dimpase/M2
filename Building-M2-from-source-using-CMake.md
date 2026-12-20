@@ -47,8 +47,10 @@ The external-library CI in [#4758](https://github.com/Macaulay2/M2/pull/4758)
 uses released versions memtailor 1.5, mathic 1.7 and mathicgb 1.6.
 
 Discovery uses `find_package(Memtailor)`, `find_package(Mathic)` and
-`find_package(Mathicgb)` in `cmake/check-libraries.cmake`, alongside the other
-libraries. The Find modules prefer CMake config packages
+`find_package(Mathicgb)` from `cmake/check-libraries.cmake`. The checks run in
+`cmake/mathic`, which keeps rejected imported targets private so `AUTO` can
+fall back to bundled libraries without colliding with their aliases.
+The Find modules prefer CMake config packages
 (`memtailor::memtailor`, `mathic::mathic`, `mathicgb::mathicgb`) and fall back
 to pkg-config. `Macaulay2/e/CMakeLists.txt` creates the selected targets and
 retains the bundled source-directory symlinks.
